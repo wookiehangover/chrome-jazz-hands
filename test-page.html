@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jazz Hands Test Page</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .instructions {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+        button {
+            padding: 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        .btn-success {
+            background: #48bb78;
+            color: white;
+        }
+        .btn-warning {
+            background: #ed8936;
+            color: white;
+        }
+        .btn-danger {
+            background: #f56565;
+            color: white;
+        }
+        .counter {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 12px;
+        }
+        .counter-value {
+            font-size: 48px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .log {
+            background: #1a202c;
+            color: #48bb78;
+            padding: 20px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+        .log-entry {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🖐️ Jazz Hands Test Page</h1>
+        <p class="subtitle">Test your hand tracking extension here!</p>
+        
+        <div class="instructions">
+            <strong>How to use:</strong>
+            <ol>
+                <li>Press <kbd>Cmd+Shift+H</kbd> (Mac) or <kbd>Ctrl+Shift+H</kbd> (Windows/Linux)</li>
+                <li>Grant camera permissions</li>
+                <li>Show your hand to the camera</li>
+                <li>Pinch thumb and index finger together over any button to click it!</li>
+            </ol>
+        </div>
+
+        <div class="counter">
+            <div>Total Clicks</div>
+            <div class="counter-value" id="counter">0</div>
+        </div>
+
+        <div class="button-grid">
+            <button class="btn-primary" onclick="handleClick('Primary')">Primary</button>
+            <button class="btn-success" onclick="handleClick('Success')">Success</button>
+            <button class="btn-warning" onclick="handleClick('Warning')">Warning</button>
+            <button class="btn-danger" onclick="handleClick('Danger')">Danger</button>
+        </div>
+
+        <button class="btn-primary" onclick="resetCounter()" style="width: 100%; margin-top: 20px;">
+            Reset Counter
+        </button>
+
+        <div class="log" id="log">
+            <div class="log-entry">Ready to track clicks...</div>
+        </div>
+    </div>
+
+    <script>
+        let clickCount = 0;
+
+        function handleClick(buttonName) {
+            clickCount++;
+            document.getElementById('counter').textContent = clickCount;
+            addLog(`Clicked ${buttonName} button!`);
+        }
+
+        function resetCounter() {
+            clickCount = 0;
+            document.getElementById('counter').textContent = clickCount;
+            addLog('Counter reset');
+        }
+
+        function addLog(message) {
+            const log = document.getElementById('log');
+            const timestamp = new Date().toLocaleTimeString();
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            entry.textContent = `[${timestamp}] ${message}`;
+            log.insertBefore(entry, log.firstChild);
+            
+            // Keep only last 10 entries
+            while (log.children.length > 10) {
+                log.removeChild(log.lastChild);
+            }
+        }
+    </script>
+</body>
+</html>
+
